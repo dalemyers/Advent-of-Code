@@ -48,5 +48,5 @@ def test_day_07():
 def test_day_08():
     """Test day 08."""
 
-    assert day_08.part1() == 0
-    assert day_08.part2() == 0
+    assert day_08.part1() == 103488
+    assert day_08.part2() == 8759985540
