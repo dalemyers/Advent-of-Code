@@ -1,13 +1,12 @@
 """Day 2"""
 
-from typing import List, Tuple
 from aoc.shared import read_file_lines
 
 values = read_file_lines("year_2021/input_03.txt")
 WIDTH = len(values[0])
 
 
-def count_bits(values: str, index: int) -> Tuple[int, int]:
+def count_bits(values: str, index: int) -> tuple[int, int]:
     count_0 = 0
     count_1 = 0
     for value in values:
@@ -38,7 +37,7 @@ def part1() -> int:
     return int(gamma, base=2) * int(epsilon, base=2)
 
 
-def get_filtered(values: List[int], largest_ones: bool) -> int:
+def get_filtered(values: list[int], largest_ones: bool) -> int:
     filtered = values[:]
 
     for index in range(WIDTH):

@@ -1,5 +1,5 @@
 import enum
-from typing import Callable, Dict, List, Tuple
+from typing import Callable
 
 import intcode
 import utility
@@ -32,11 +32,11 @@ TILE_ASCII_MAP = {
 
 class Screen:
 
-    grid: Dict[str, Tile]
-    input_buffer: List[int]
+    grid: dict[str, Tile]
+    input_buffer: list[int]
     score: int
-    ball_position: Tuple[int, int]
-    paddle_position: Tuple[int, int]
+    ball_position: tuple[int, int]
+    paddle_position: tuple[int, int]
 
     def __init__(self):
         self.grid = {}
@@ -73,9 +73,7 @@ class Screen:
 
     def render_ascii(self) -> str:
         real = utility.dict_grid_to_real(self.grid, Tile.EMPTY)
-        return (
-            utility.render_ascii(real, TILE_ASCII_MAP) + "\n" + str(self.score) + "\n"
-        )
+        return utility.render_ascii(real, TILE_ASCII_MAP) + "\n" + str(self.score) + "\n"
 
     def count_of(self, tile: Tile) -> int:
         count = 0
@@ -90,9 +88,7 @@ class Joystick:
     ball_position_callback: Callable
     paddle_position_callback: Callable
 
-    def __init__(
-        self, ball_position_callback: Callable, paddle_position_callback: Callable
-    ) -> None:
+    def __init__(self, ball_position_callback: Callable, paddle_position_callback: Callable) -> None:
         self.ball_position_callback = ball_position_callback
         self.paddle_position_callback = paddle_position_callback
 
@@ -129,11 +125,11 @@ input_values = list(map(int, contents.split(",")))
 screen = Screen()
 
 
-def get_ball_position() -> Tuple[int, int]:
+def get_ball_position() -> tuple[int, int]:
     return screen.ball_position
 
 
-def get_paddle_position() -> Tuple[int, int]:
+def get_paddle_position() -> tuple[int, int]:
     # print(screen.render_ascii())
     print(screen.score)
     return screen.paddle_position

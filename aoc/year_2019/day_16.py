@@ -1,6 +1,6 @@
 from itertools import accumulate, islice
 import math
-from typing import Iterator, List
+from typing import Iterator
 
 BASE_PATTERN = [0, 1, 0, -1]
 
@@ -16,11 +16,9 @@ def generate_pattern(count, offset) -> Iterator[int]:
         index += 1
 
 
-def run_pass(input_values: List[int]) -> List[int]:
+def run_pass(input_values: list[int]) -> Iterator[int]:
     for pass_index in range(0, len(input_values)):
-        pairs = zip(
-            input_values[pass_index:], generate_pattern(pass_index + 1, pass_index)
-        )
+        pairs = zip(input_values[pass_index:], generate_pattern(pass_index + 1, pass_index))
         total = 0
         outputs = []
         for a, b in pairs:
@@ -49,10 +47,6 @@ values = list(reversed(all_input_values))
 offset = int("".join(map(str, all_input_values[:7])))
 
 for i in range(0, 100):
-    values = list(
-        islice(
-            accumulate(values, lambda a, b: (a + b) % 10), len(all_input_values) - offset
-        )
-    )
+    values = list(islice(accumulate(values, lambda a, b: (a + b) % 10), len(all_input_values) - offset))
 
 print("Part 2:", "".join(map(str, list(reversed(values))[:8])))

@@ -1,11 +1,10 @@
 """Day 11"""
 
-from typing import List, Optional
 from aoc.shared.grids import get_surrounding_points
 from aoc.shared.input import read_int_grid_file
 
 
-def get_values(values: List[List[int]], max_step: Optional[int]):
+def get_values(values: list[list[int]], max_step: int | None):
 
     total_flashes = 0
     step = 0

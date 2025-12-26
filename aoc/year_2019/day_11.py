@@ -1,5 +1,4 @@
 import enum
-from typing import Dict
 
 import intcode
 import utility
@@ -55,7 +54,7 @@ class Robot:
 
     x: int
     y: int
-    grid: Dict[str, Color]
+    grid: dict[str, Color]
     painted_count: int
     output_mode: OutputMode
     orientation: Orientation
@@ -107,9 +106,7 @@ class Robot:
         self.output_mode = self.output_mode.next_mode()
 
     def render_grid(self) -> str:
-        color_corrected = {
-            k: 0 if v == Color.BLACK else 255 for k, v in self.grid.items()
-        }
+        color_corrected = {k: 0 if v == Color.BLACK else 255 for k, v in self.grid.items()}
         corrected_grid = utility.dict_grid_to_real(color_corrected, 1)
         utility.render_bw_grid(corrected_grid)
 

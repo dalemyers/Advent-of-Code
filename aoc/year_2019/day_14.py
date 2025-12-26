@@ -1,6 +1,5 @@
 import collections
 import math
-from typing import Dict, List
 
 
 class Material:
@@ -22,10 +21,10 @@ class Material:
 
 class Reaction:
 
-    inputs: List[Material]
+    inputs: list[Material]
     output: Material
 
-    def __init__(self, inputs: List[Material], output: Material) -> None:
+    def __init__(self, inputs: list[Material], output: Material) -> None:
         self.inputs = inputs
         self.output = output
 
@@ -42,9 +41,7 @@ class Reaction:
         input_materials = input_materials.strip()
         output_material = output_material.strip()
 
-        inputs = [
-            Material.from_string(material) for material in input_materials.split(", ")
-        ]
+        inputs = [Material.from_string(material) for material in input_materials.split(", ")]
         output = Material.from_string(output_material)
 
         return Reaction(inputs, output)
@@ -53,8 +50,8 @@ class Reaction:
 def create_material(
     material_to_create: str,
     count_required: int,
-    spares: Dict[str, int],
-    reactions: Dict[str, Reaction],
+    spares: dict[str, int],
+    reactions: dict[str, Reaction],
 ) -> int:
 
     # Base case is ORE
@@ -79,9 +76,7 @@ def create_material(
 
     for input_material in production_reaction.inputs:
         input_material_count = input_material.count * recipe_iterations
-        total_ore += create_material(
-            input_material.name, input_material_count, spares, reactions
-        )
+        total_ore += create_material(input_material.name, input_material_count, spares, reactions)
 
     if created_material > count_required:
         spares[material_to_create] += created_material - count_required
@@ -93,15 +88,12 @@ with open("year_2019/input_14.txt", encoding="utf-8") as input_file:
     contents = input_file.read().strip()
 
 all_reactions = {
-    reaction.output.name: reaction
-    for reaction in [Reaction.from_input_line(line) for line in contents.split("\n")]
+    reaction.output.name: reaction for reaction in [Reaction.from_input_line(line) for line in contents.split("\n")]
 }
 
 
 def part1():
-    ore_per_unit_fuel = create_material(
-        "FUEL", 1, collections.defaultdict(lambda: 0), all_reactions
-    )
+    ore_per_unit_fuel = create_material("FUEL", 1, collections.defaultdict(lambda: 0), all_reactions)
     print("Part 1:", ore_per_unit_fuel)
 
 
@@ -113,9 +105,7 @@ def part2():
 
     while True:
         fuel_count_mid = int((fuel_count_high + fuel_count_low) / 2)
-        ore_count_mid = create_material(
-            "FUEL", fuel_count_mid, collections.defaultdict(lambda: 0), all_reactions
-        )
+        ore_count_mid = create_material("FUEL", fuel_count_mid, collections.defaultdict(lambda: 0), all_reactions)
 
         if ore_count_mid > ONE_TRILLION:
             fuel_count_high = fuel_count_mid

@@ -1,6 +1,5 @@
 """Day 5"""
 
-from typing import List
 from aoc.shared import read_file_lines
 
 lines = read_file_lines("year_2022/input_05.txt", strip=False)
@@ -22,7 +21,7 @@ class Move:
         return f"<Move count={self.count} from={self.from_stack} to={self.to_stack}>"
 
 
-def parse_stacks(raw: List[str]) -> List[List[str]]:
+def parse_stacks(raw: list[str]) -> list[list[str]]:
     stacks = []
 
     id_line = raw[-1]

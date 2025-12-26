@@ -1,5 +1,5 @@
 import enum
-from typing import Callable, Dict, List, Optional, Tuple
+from typing import Callable
 
 
 class Opcode(enum.Enum):
@@ -21,7 +21,7 @@ class ParameterMode(enum.Enum):
     RELATIVE = 2
 
 
-def input_list_wrapper(input_list: List[int]):
+def input_list_wrapper(input_list: list[int]):
     def wrapper(name) -> int:
         return input_list.pop(0)
 
@@ -36,19 +36,19 @@ class Computer:
 
     name: int
     is_halted: bool
-    program: Dict[int, int]
+    program: dict[int, int]
     index: int
     relative_base: int
-    input_callback: Optional[Callable]
-    output_callback: Optional[Callable]
+    input_callback: Callable | None
+    output_callback: Callable | None
 
     def __init__(
         self,
         *,
         name: str = "",
-        program: List[int],
-        input_callback: Optional[Callable] = None,
-        output_callback: Optional[Callable] = None,
+        program: list[int],
+        input_callback: Callable | None = None,
+        output_callback: Callable | None = None,
     ) -> None:
         self.name = name
         self.is_halted = False
@@ -117,7 +117,7 @@ class Computer:
         return ",".join(map(str, output))
 
     @staticmethod
-    def opcode_parameters(instruction_value) -> Tuple[Opcode, List[ParameterMode]]:
+    def opcode_parameters(instruction_value) -> tuple[Opcode, list[ParameterMode]]:
         opcode_value = instruction_value % 100
         opcode = Opcode(opcode_value)
         instruction_value -= opcode_value

@@ -1,11 +1,10 @@
 """Day 9"""
 
 from math import prod
-from typing import List, Tuple
 from aoc.shared.input import read_int_grid_file
 
 
-def get_value(y: int, x: int, heightmap: List[List[int]]) -> int:
+def get_value(y: int, x: int, heightmap: list[list[int]]) -> int:
     default = 10
     if y < 0:
         return default
@@ -19,9 +18,7 @@ def get_value(y: int, x: int, heightmap: List[List[int]]) -> int:
     return row[x]
 
 
-def get_surrounding_basin_points(
-    y: int, x: int, heightmap: List[List[int]]
-) -> List[Tuple[int, int]]:
+def get_surrounding_basin_points(y: int, x: int, heightmap: list[list[int]]) -> list[tuple[int, int]]:
     surrounding = []
     if get_value(y - 1, x, heightmap) < 9:
         surrounding.append((y - 1, x))
@@ -34,7 +31,7 @@ def get_surrounding_basin_points(
     return surrounding
 
 
-def get_low_points(heightmap: List[List[int]]) -> List[Tuple[int, int]]:
+def get_low_points(heightmap: list[list[int]]) -> list[tuple[int, int]]:
     low_points = []
 
     for y in range(0, len(heightmap)):

@@ -1,10 +1,9 @@
 """Day 16"""
 
-from typing import List, Optional
 from aoc.shared.input import read_file_lines
 
 
-def bits(data: bytes) -> List[int]:
+def bits(data: bytes) -> list[int]:
     all_bits = []
     for byte in data:
         current_bits = [int(n) for n in bin(byte)[2:]]
@@ -14,12 +13,12 @@ def bits(data: bytes) -> List[int]:
     return all_bits
 
 
-def bits_to_int(bits: List[int]) -> int:
+def bits_to_int(bits: list[int]) -> int:
     return int("".join(map(str, bits)), 2)
 
 
 class BitStream:
-    def __init__(self, data_bits: List[int]) -> None:
+    def __init__(self, data_bits: list[int]) -> None:
         self.stream = data_bits
         self.offset = 0
 
@@ -28,7 +27,7 @@ class BitStream:
         data_bytes = bytes.fromhex(hex_values)
         return BitStream(bits(data_bytes))
 
-    def read(self, n: int) -> List[int]:
+    def read(self, n: int) -> list[int]:
         read_bits = self.stream[self.offset : self.offset + n]
         self.offset += n
         return read_bits
@@ -89,9 +88,9 @@ class LiteralPacket(Packet):
 
 class OperatorPacket(Packet):
 
-    packets: List[Packet]
+    packets: list[Packet]
 
-    def __init__(self, version: int, type_id: int, packets: List[Packet]) -> None:
+    def __init__(self, version: int, type_id: int, packets: list[Packet]) -> None:
         super().__init__(version)
         self.type_id = type_id
         self.packets = packets
@@ -164,7 +163,7 @@ PACKET_MAP = {
 }
 
 
-def parse_packets(stream: BitStream, *, max_packets: Optional[int] = None) -> List[Packet]:
+def parse_packets(stream: BitStream, *, max_packets: int | None = None) -> list[Packet]:
 
     packets = []
 

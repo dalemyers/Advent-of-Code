@@ -1,11 +1,10 @@
 """Day 4"""
 
-from typing import List, Optional, Tuple
 from aoc.shared import read_file_lines, transpose
 
 
 class Board:
-    def __init__(self, cells: List[List[Optional[int]]]) -> None:
+    def __init__(self, cells: list[list[int | None]]) -> None:
         self.cells = cells
 
     def mark(self, value: int) -> None:
@@ -22,14 +21,14 @@ class Board:
         return False
 
     @staticmethod
-    def from_values(values: List[str]) -> "Board":
+    def from_values(values: list[str]) -> "Board":
         rows = []
         for row in values:
             rows.append([int(x) for x in row.split(" ") if len(x.strip()) > 0])
         return Board(rows)
 
 
-def load_boards() -> Tuple[List[int], Board]:
+def load_boards() -> tuple[list[int], Board]:
     lines = read_file_lines("year_2021/input_04.txt")
 
     calls = [int(x) for x in lines[0].split(",")]

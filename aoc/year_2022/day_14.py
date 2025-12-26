@@ -1,7 +1,6 @@
 """Day 14"""
 
 import sys
-from typing import Dict, List, Optional, Tuple
 from aoc.shared import read_file_lines, Point
 
 lines = read_file_lines("year_2022/input_14.txt")
@@ -9,7 +8,7 @@ lines = read_file_lines("year_2022/input_14.txt")
 DEBUG = False
 
 
-def load_instructions() -> List[List[Point]]:
+def load_instructions() -> list[list[Point]]:
 
     output = []
     for line in lines:
@@ -23,9 +22,7 @@ def load_instructions() -> List[List[Point]]:
     return output
 
 
-def print_sparse_grid(
-    grid: Dict[Tuple[int, int], str], sand: Optional[Point] = None
-) -> None:
+def print_sparse_grid(grid: dict[tuple[int, int], str], sand: Point | None = None) -> None:
 
     if not DEBUG:
         return
@@ -61,14 +58,14 @@ def print_sparse_grid(
     print()
 
 
-def load_grid(floor: bool) -> Tuple[int, Dict[Tuple[int, int], str]]:
+def load_grid(floor: bool) -> tuple[int, dict[tuple[int, int], str]]:
     instructions = load_instructions()
     grid = {}
 
     largest_y = -sys.maxsize
 
     for instruction in instructions:
-        for (p1, p2) in zip(instruction, instruction[1:]):
+        for p1, p2 in zip(instruction, instruction[1:]):
             if max(p1.y, p2.y) > largest_y:
                 largest_y = max(p1.y, p2.y)
             if p1.x == p2.x:

@@ -3,7 +3,6 @@
 from collections import defaultdict
 import re
 import sys
-from typing import Dict, List, Set, Tuple
 from aoc.shared import read_file_lines, Point
 
 lines = read_file_lines("year_2022/input_15.txt")
@@ -24,7 +23,7 @@ class Sensor:
 
 
 class Beacon:
-    def __init__(self, location: Point, sensors: List[Sensor]) -> None:
+    def __init__(self, location: Point, sensors: list[Sensor]) -> None:
         self.location = location
         self.sensors = sensors
 
@@ -32,11 +31,9 @@ class Beacon:
         return self.location.manhattan_distance(x, y)
 
 
-def load() -> Tuple[List[Point], Set[Point]]:
+def load() -> tuple[list[Point], set[Point]]:
 
-    pattern = (
-        r"Sensor at x=(-?\d*), y=(-?\d*): closest beacon is at x=(-?\d*), y=(-?\d*)"
-    )
+    pattern = r"Sensor at x=(-?\d*), y=(-?\d*): closest beacon is at x=(-?\d*), y=(-?\d*)"
     sensors = []
     beacons = set()
     for line in lines:
@@ -52,7 +49,7 @@ def load() -> Tuple[List[Point], Set[Point]]:
     return sensors, beacons
 
 
-def grid_size(grid: Dict[Point, str]):
+def grid_size(grid: dict[Point, str]):
     min_x = sys.maxsize
     max_x = -sys.maxsize
     min_y = sys.maxsize
@@ -73,7 +70,7 @@ def grid_size(grid: Dict[Point, str]):
     return min_x, max_x, min_y, max_y
 
 
-def print_sparse_grid(grid: Dict[Point, str]) -> None:
+def print_sparse_grid(grid: dict[Point, str]) -> None:
 
     if not DEBUG:
         return
@@ -118,9 +115,7 @@ def part1_v1() -> int:
         print(index, len(sensors))
         distance = sensor.beacon_distance()
         for x in range(sensor.location.x - distance, sensor.location.x + distance + 1):
-            for y in range(
-                sensor.location.y - distance, sensor.location.y + distance + 1
-            ):
+            for y in range(sensor.location.y - distance, sensor.location.y + distance + 1):
                 point_distance = sensor.distance_to(x, y)
                 if point_distance > distance:
                     continue

@@ -2,7 +2,6 @@
 
 import ast
 import functools
-from typing import List, Tuple
 from aoc.shared import read_chunked
 
 raw_chunks = read_chunked("year_2022/input_13.txt")
@@ -15,18 +14,19 @@ def debug_print(string: str) -> None:
         print(string)
 
 
-def load_packet_pairs() -> List[Tuple[List, List]]:
+def load_packet_pairs() -> list[tuple[list[str | ast.AST], list[str | ast.AST]]]:
     output = []
     for chunk in raw_chunks:
-        new_chunk = []
+        new_chunk: list[str | ast.AST] = []
         for l in chunk.split("\n"):
             new_chunk.append(ast.literal_eval(l))
+        assert len(new_chunk) == 2
         output.append(tuple(new_chunk))
 
     return output
 
 
-def load_all_packets() -> List[List]:
+def load_all_packets() -> list[list[str | ast.AST]]:
     output = []
     pairs = load_packet_pairs()
     for p1, p2 in pairs:
@@ -37,18 +37,12 @@ def load_all_packets() -> List[List]:
 
 def print_result(result: bool, indent: int) -> None:
     if result:
-        debug_print(
-            "  " * (indent + 1)
-            + "- Left side is smaller, so inputs are in the right order"
-        )
+        debug_print("  " * (indent + 1) + "- Left side is smaller, so inputs are in the right order")
     else:
-        debug_print(
-            "  " * (indent + 1)
-            + "- Right side is smaller, so inputs are not in the right order"
-        )
+        debug_print("  " * (indent + 1) + "- Right side is smaller, so inputs are not in the right order")
 
 
-def compare_int_list(left: List[int], right: List[int], indent: int) -> int:
+def compare_int_list(left: list[int], right: list[int], indent: int) -> int:
 
     for l, r in zip(left, right):
         debug_print("  " * indent + f"- Compare {l} vs {r}")
@@ -61,17 +55,11 @@ def compare_int_list(left: List[int], right: List[int], indent: int) -> int:
         return -1 if l < r else 1
 
     if len(left) > len(right):
-        debug_print(
-            "  " * indent
-            + "- Right side ran out of items, so inputs are not in the right order"
-        )
+        debug_print("  " * indent + "- Right side ran out of items, so inputs are not in the right order")
         return 1
 
     if len(left) < len(right):
-        debug_print(
-            "  " * indent
-            + "- Left side ran out of items, so inputs are in the right order"
-        )
+        debug_print("  " * indent + "- Left side ran out of items, so inputs are in the right order")
         return -1
 
     return 0
@@ -101,33 +89,21 @@ def compare(left, right, indent: int = 0) -> int:
             return result
 
         if len(left) > len(right):
-            debug_print(
-                "  " * (indent + 1)
-                + "- Right side ran out of items, so inputs are not in the right order"
-            )
+            debug_print("  " * (indent + 1) + "- Right side ran out of items, so inputs are not in the right order")
             return 1
 
         if len(left) < len(right):
-            debug_print(
-                "  " * (indent + 1)
-                + "- Left side ran out of items, so inputs are in the right order"
-            )
+            debug_print("  " * (indent + 1) + "- Left side ran out of items, so inputs are in the right order")
             return -1
 
         return 0
 
     if isinstance(left, int) and isinstance(right, list):
-        debug_print(
-            "  " * indent
-            + f"- Mixed types; convert left to [{left}] and retry comparison"
-        )
+        debug_print("  " * indent + f"- Mixed types; convert left to [{left}] and retry comparison")
         return compare([left], right, indent)
 
     if isinstance(left, list) and isinstance(right, int):
-        debug_print(
-            "  " * indent
-            + f"- Mixed types; convert right to [{right}] and retry comparison"
-        )
+        debug_print("  " * indent + f"- Mixed types; convert right to [{right}] and retry comparison")
         return compare(left, [right], indent)
 
     raise Exception("Should never reach here")

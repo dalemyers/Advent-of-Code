@@ -2,11 +2,10 @@
 
 from collections import defaultdict
 import re
-from typing import Dict, List, Tuple
 from aoc.shared import read_file_lines
 
 
-def get_coordinates() -> List[Tuple[Tuple[int, int], Tuple[int, int]]]:
+def get_coordinates() -> list[tuple[tuple[int, int], tuple[int, int]]]:
     coordinates = []
 
     for line in read_file_lines("year_2021/input_05.txt"):
@@ -21,11 +20,11 @@ def get_coordinates() -> List[Tuple[Tuple[int, int], Tuple[int, int]]]:
 
 
 def get_visited(
-    coordinates: List[Tuple[Tuple[int, int], Tuple[int, int]]], *, diagonal: bool
-) -> Dict[int, Dict[int, int]]:
+    coordinates: list[tuple[tuple[int, int], tuple[int, int]]], *, diagonal: bool
+) -> dict[int, dict[int, int]]:
     visited = defaultdict(lambda: defaultdict(int))
 
-    for ((sx, sy), (ex, ey)) in coordinates:
+    for (sx, sy), (ex, ey) in coordinates:
         if sx == ex:
             # Vertical
             for i in range(min(sy, ey), max(sy, ey) + 1):
@@ -44,7 +43,7 @@ def get_visited(
     return visited
 
 
-def get_count(visited: Dict[int, Dict[int, int]]) -> int:
+def get_count(visited: dict[int, dict[int, int]]) -> int:
     count = 0
     for row in visited.values():
         for value in row.values():

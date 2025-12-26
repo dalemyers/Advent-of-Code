@@ -1,14 +1,13 @@
 """Day 12"""
 
-from typing import Dict, List
 from collections import Counter, defaultdict
 from aoc.shared.input import read_file_lines
 
 
 def find_routes(
-    connections: Dict[str, List[str]],
+    connections: dict[str, list[str]],
     location: str,
-    visited: List[str],
+    visited: list[str],
     two_visits: bool,
 ):
 
@@ -33,9 +32,7 @@ def find_routes(
                 else:
                     continue
 
-        routes.extend(
-            find_routes(connections, next_location, visited + [next_location], two_visits)
-        )
+        routes.extend(find_routes(connections, next_location, visited + [next_location], two_visits))
 
     return routes
 

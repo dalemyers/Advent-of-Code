@@ -1,5 +1,4 @@
 import enum
-from typing import List, Optional
 
 import intcode
 
@@ -62,13 +61,11 @@ class Direction(enum.Enum):
 
 class Camera:
 
-    output: List[List[str]]
-    current_row: List[str]
+    output: list[list[str]]
+    current_row: list[str]
     computer: intcode.Computer
 
-    def __init__(
-        self, input_values: List[int], enable_robot: bool = False, input_callback=None
-    ) -> None:
+    def __init__(self, input_values: list[int], enable_robot: bool = False, input_callback=None) -> None:
         self.computer = intcode.Computer(program=input_values)
         self.computer.output_callback = self.render_character
         self.computer.input_callback = input_callback
@@ -78,7 +75,7 @@ class Camera:
         if enable_robot:
             self.computer.set_value(2, 0)
 
-    def get_character(self, x, y) -> Optional[str]:
+    def get_character(self, x, y) -> str | None:
         try:
             return self.output[y][x]
         except IndexError:
@@ -134,9 +131,9 @@ class Pathfinder:
     camera: Camera
     x: int
     y: int
-    droid_direction: Optional[Direction]
+    droid_direction: Direction | None
 
-    def __init__(self, input_values: List[int]) -> None:
+    def __init__(self, input_values: list[int]) -> None:
         self.camera = Camera(input_values, True, self.get_input)
         self.x = 0
         self.y = 0
@@ -189,31 +186,17 @@ class Pathfinder:
 
         return 0
 
-    def determine_next_direction(
-        self, previous_direction: Optional[Direction] = None
-    ) -> Optional[Direction]:
-        if (
-            previous_direction != Direction.LEFT
-            and self.camera.get_character(self.x + 1, self.y) == "#"
-        ):
+    def determine_next_direction(self, previous_direction: Direction | None = None) -> Direction | None:
+        if previous_direction != Direction.LEFT and self.camera.get_character(self.x + 1, self.y) == "#":
             return Direction.RIGHT
 
-        if (
-            previous_direction != Direction.RIGHT
-            and self.camera.get_character(self.x - 1, self.y) == "#"
-        ):
+        if previous_direction != Direction.RIGHT and self.camera.get_character(self.x - 1, self.y) == "#":
             return Direction.LEFT
 
-        if (
-            previous_direction != Direction.UP
-            and self.camera.get_character(self.x, self.y + 1) == "#"
-        ):
+        if previous_direction != Direction.UP and self.camera.get_character(self.x, self.y + 1) == "#":
             return Direction.DOWN
 
-        if (
-            previous_direction != Direction.DOWN
-            and self.camera.get_character(self.x, self.y - 1) == "#"
-        ):
+        if previous_direction != Direction.DOWN and self.camera.get_character(self.x, self.y - 1) == "#":
             return Direction.UP
 
         return None
@@ -221,35 +204,23 @@ class Pathfinder:
     def move_forward_as_far_as_possible(self) -> int:
         forward_count = 0
         while True:
-            if (
-                self.droid_direction == Direction.UP
-                and self.camera.get_character(self.x, self.y - 1) == "#"
-            ):
+            if self.droid_direction == Direction.UP and self.camera.get_character(self.x, self.y - 1) == "#":
                 forward_count += 1
                 self.y = self.y - 1
-            elif (
-                self.droid_direction == Direction.DOWN
-                and self.camera.get_character(self.x, self.y + 1) == "#"
-            ):
+            elif self.droid_direction == Direction.DOWN and self.camera.get_character(self.x, self.y + 1) == "#":
                 forward_count += 1
                 self.y = self.y + 1
-            elif (
-                self.droid_direction == Direction.RIGHT
-                and self.camera.get_character(self.x + 1, self.y) == "#"
-            ):
+            elif self.droid_direction == Direction.RIGHT and self.camera.get_character(self.x + 1, self.y) == "#":
                 forward_count += 1
                 self.x = self.x + 1
-            elif (
-                self.droid_direction == Direction.LEFT
-                and self.camera.get_character(self.x - 1, self.y) == "#"
-            ):
+            elif self.droid_direction == Direction.LEFT and self.camera.get_character(self.x - 1, self.y) == "#":
                 forward_count += 1
                 self.x = self.x - 1
             else:
                 break
         return forward_count
 
-    def compress(self, full_output: List):
+    def compress(self, full_output: list):
         def all_slices(array):
             for length in range(2, min(21, len(array) + 1), 2):
                 for start_index in range(0, len(array) - length + 1):
@@ -257,7 +228,7 @@ class Pathfinder:
                         continue
                     yield start_index, array[start_index : start_index + length]
 
-        def occurences(subarray, array) -> List[int]:
+        def occurences(subarray, array) -> list[int]:
             if len(subarray) > len(array):
                 return []
             start_index = 0
@@ -279,7 +250,7 @@ class Pathfinder:
         def combine(array):
             return ",".join(map(str, array))
 
-        def validate_slice(array_slice: List) -> bool:
+        def validate_slice(array_slice: list) -> bool:
             if "A" in array_slice or "B" in array_slice or "C" in array_slice:
                 return False
 
@@ -304,11 +275,7 @@ class Pathfinder:
 
             compressed_a = full_output[:]
             for index in reversed(indices_a):
-                compressed_a = (
-                    compressed_a[:index]
-                    + ["A"]
-                    + compressed_a[index + len(array_slice_a) :]
-                )
+                compressed_a = compressed_a[:index] + ["A"] + compressed_a[index + len(array_slice_a) :]
 
             for _, array_slice_b in all_slices(compressed_a):
                 if viable:
@@ -321,11 +288,7 @@ class Pathfinder:
 
                 compressed_b = compressed_a[:]
                 for index in reversed(indices_b):
-                    compressed_b = (
-                        compressed_b[:index]
-                        + ["B"]
-                        + compressed_b[index + len(array_slice_b) :]
-                    )
+                    compressed_b = compressed_b[:index] + ["B"] + compressed_b[index + len(array_slice_b) :]
 
                 for _, array_slice_c in all_slices(compressed_b):
                     if viable:
@@ -338,11 +301,7 @@ class Pathfinder:
 
                     compressed_c = compressed_b[:]
                     for index in reversed(indices_c):
-                        compressed_c = (
-                            compressed_c[:index]
-                            + ["C"]
-                            + compressed_c[index + len(array_slice_c) :]
-                        )
+                        compressed_c = compressed_c[:index] + ["C"] + compressed_c[index + len(array_slice_c) :]
 
                     if len(combine(compressed_c)) > 20:
                         continue
@@ -365,7 +324,7 @@ class Pathfinder:
 
     def find_route(self) -> None:
 
-        full_output = []
+        full_output: list[Turn | int] = []
 
         # Try and navigate to the end
         while True:
@@ -376,9 +335,7 @@ class Pathfinder:
             if required_direction is None:
                 break
 
-            full_output.append(
-                self.droid_direction.turn_to_commands(required_direction).value
-            )
+            full_output.append(self.droid_direction.turn_to_commands(required_direction).value)
             self.droid_direction = required_direction
 
             # Try and move forward as far as possible

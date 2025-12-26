@@ -1,4 +1,4 @@
-from typing import Any, List, Optional, Tuple
+from typing import Any
 
 from PIL import Image
 
@@ -11,11 +11,11 @@ def create_bool_grid(width: int, height: int, default: bool = False):
     return [[default for x in range(width)] for y in range(height)]
 
 
-def create_bool_grid_from_contents(contents: List[List[str]], *, true_char: str = "#"):
+def create_bool_grid_from_contents(contents: list[list[str]], *, true_char: str = "#"):
     return [[character == true_char for character in row] for row in contents]
 
 
-def render_bw_grid(grid: List[List[bool]]) -> None:
+def render_bw_grid(grid: list[list[bool]]) -> None:
 
     height = len(grid)
     width = len(grid[0])
@@ -80,12 +80,12 @@ def print_grid_3d(grid, z_start):
 def get_surrounding_points(
     y: int,
     x: int,
-    grid: List[List[Any]],
+    grid: list[list[Any]],
     *,
     diagonals: bool = False,
-    height: Optional[int] = None,
-    width: Optional[int] = None,
-) -> List[Tuple[int, int]]:
+    height: int | None = None,
+    width: int | None = None,
+) -> list[tuple[int, int]]:
     points = []
 
     if height is None:

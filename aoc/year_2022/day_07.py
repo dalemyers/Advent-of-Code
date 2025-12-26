@@ -1,7 +1,7 @@
 """Day 7"""
 
 import itertools
-from typing import List, Optional, Union
+from typing import Union
 from aoc.shared import read_file_lines
 
 
@@ -20,7 +20,7 @@ class File:
 class Folder:
 
     name: str
-    contents: List[Union["Folder", File]]
+    contents: list[Union["Folder", File]]
 
     def __init__(self, name: str) -> None:
         self.name = name
@@ -29,7 +29,7 @@ class Folder:
     def size(self) -> int:
         return sum([c.size() for c in self.contents])
 
-    def get(self, path: str) -> Optional[Union["Folder", File]]:
+    def get(self, path: str) -> Union["Folder", File, None]:
         if path == "":
             return self
 
@@ -44,10 +44,8 @@ class Folder:
 
         return None
 
-    def get_folders(self) -> List["Folder"]:
-        folders = [
-            [c] + c.get_folders() for c in self.contents if isinstance(c, Folder)
-        ]
+    def get_folders(self) -> list["Folder"]:
+        folders = [[c] + c.get_folders() for c in self.contents if isinstance(c, Folder)]
         return list(itertools.chain(*folders))
 
     def __repr__(self) -> str:

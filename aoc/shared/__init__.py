@@ -1,4 +1,4 @@
-from typing import Any, Iterable, List
+from typing import Any, Iterable
 
 from .grids import *
 from .grouping import *
@@ -16,7 +16,7 @@ def is_int(value) -> bool:
         return False
 
 
-def get_positions(input_list: List[Any], value: Any) -> List[int]:
+def get_positions(input_list: list[Any], value: Any) -> list[int]:
     positions = []
     for index, input_value in enumerate(input_list):
         if input_value == value:
@@ -24,7 +24,7 @@ def get_positions(input_list: List[Any], value: Any) -> List[int]:
     return positions
 
 
-def find_locations(input_list: List[Any], value: List[Any]) -> List[int]:
+def find_locations(input_list: list[Any], value: list[Any]) -> list[int]:
     locations = []
     for start_index in range(0, len(input_list) - len(value) + 1):
         input_range = input_list[start_index : start_index + len(value)]
@@ -40,5 +40,5 @@ def product(iterable: Iterable) -> Any:
     return value
 
 
-def transpose(values: List[List[Any]]) -> List[List[Any]]:
+def transpose(values: list[list[Any]]) -> list[list[Any]]:
     return list(map(list, zip(*values)))

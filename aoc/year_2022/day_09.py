@@ -1,7 +1,6 @@
 """Day 9"""
 
 import math
-from typing import List
 from aoc.shared import read_file_lines, Point
 
 
@@ -10,7 +9,7 @@ lines = read_file_lines("year_2022/input_09.txt")
 DEBUG = False
 
 
-def print_grid(knots: List[Point]) -> None:
+def print_grid(knots: list[Point]) -> None:
     for y in range(15, -15, -1):
         for x in range(-15, 15):
             printed = False

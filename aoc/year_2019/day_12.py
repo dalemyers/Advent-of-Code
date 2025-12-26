@@ -1,7 +1,6 @@
 from functools import reduce
 from math import gcd
 import re
-from typing import List, Optional, Tuple
 
 
 class Moon:
@@ -37,7 +36,7 @@ class Moon:
     def energy(self) -> int:
         return self.potential_energy() * self.kinetic_energy()
 
-    def state_tuple(self) -> Tuple[int, int, int, int, int, int]:
+    def state_tuple(self) -> tuple[int, int, int, int, int, int]:
         return (self.x, self.y, self.z, self.x_v, self.y_v, self.z_v)
 
     def __repr__(self) -> str:
@@ -56,7 +55,7 @@ def compare_position(moon1, moon2) -> int:
         return -1
 
 
-def update_positions(all_moons: List[Moon]) -> None:
+def update_positions(all_moons: list[Moon]) -> None:
     for moon in all_moons:
         for other_moon in all_moons:
             if moon is other_moon:
@@ -69,7 +68,7 @@ def update_positions(all_moons: List[Moon]) -> None:
         moon.update_position()
 
 
-def run_system(system_moons: List[Moon], steps: int) -> None:
+def run_system(system_moons: list[Moon], steps: int) -> None:
     step = 1
 
     while True:
@@ -101,7 +100,7 @@ def lcms(*numbers):
     return reduce(lcm, numbers)
 
 
-def find_period(system_moon: List[Moon]) -> Optional[int]:
+def find_period(system_moon: list[Moon]) -> int | None:
     step = 1
 
     initial_x_state = [(moon.x, moon.x_v) for moon in system_moon]

@@ -1,6 +1,6 @@
 import enum
 import operator
-from typing import Callable, Dict, List, Optional, Set, Tuple
+from typing import Callable
 
 
 class Direction(enum.Enum):
@@ -29,7 +29,7 @@ class Instruction:
         return f"{self.direction.value}{self.distance}"
 
 
-def parse_line(line: str) -> List[Instruction]:
+def parse_line(line: str) -> list[Instruction]:
     instructions = line.strip().split(",")
     return list(map(Instruction, instructions))
 
@@ -92,10 +92,10 @@ print(distances[0])
 
 
 def plot_wire(
-    wire: List[Instruction],
+    wire: list[Instruction],
     identifier: int,
-    locations: Dict[str, Set[int]],
-    intersection: Optional[Tuple[int, int]] = None,
+    locations: dict[str, set[int]],
+    intersection: tuple[int, int] | None = None,
 ) -> int:
     x = 0
     y = 0

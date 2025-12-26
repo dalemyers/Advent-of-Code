@@ -1,6 +1,5 @@
 """Day 8"""
 
-from typing import Set
 from aoc.shared import read_file_lines
 from aoc.shared.input import read_file_lines
 
@@ -44,7 +43,7 @@ def part1() -> int:
     return results[1] + results[4] + results[7] + results[8]
 
 
-def solve(signal_patterns: Set[int], output_patterns: Set[int]) -> int:
+def solve(signal_patterns: set[int], output_patterns: set[int]) -> int:
     a = None
     b = None
     c = None
@@ -88,11 +87,7 @@ def solve(signal_patterns: Set[int], output_patterns: Set[int]) -> int:
                     results[3] = pattern
                     break
 
-                if (
-                    5 not in results
-                    and len(pattern - results[1]) == 4
-                    and len(results[4] - pattern) == 1
-                ):
+                if 5 not in results and len(pattern - results[1]) == 4 and len(results[4] - pattern) == 1:
                     changes = True
                     results[5] = pattern
                     break
@@ -109,11 +104,7 @@ def solve(signal_patterns: Set[int], output_patterns: Set[int]) -> int:
                     results[6] = pattern
                     break
 
-                if (
-                    0 not in results
-                    and len(pattern - results[4]) == 3
-                    and len(pattern - results[7]) == 3
-                ):
+                if 0 not in results and len(pattern - results[4]) == 3 and len(pattern - results[7]) == 3:
                     changes = True
                     results[0] = pattern
                     break

@@ -1,10 +1,9 @@
 """Day 10"""
 
-from typing import List, Tuple
 from aoc.shared.input import read_file_lines
 
 
-def filter_lines(lines: List[str]) -> Tuple[List[str], List[str]]:
+def filter_lines(lines: list[str]) -> tuple[list[str], list[str]]:
 
     stacks = []
     corrupted_lines = []

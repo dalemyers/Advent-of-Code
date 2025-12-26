@@ -1,12 +1,11 @@
 """Day 3"""
 
-from typing import Tuple
 from aoc.shared import read_file_lines, group_into
 
 lines = read_file_lines("year_2022/input_03.txt")
 
 
-def get_contents() -> Tuple[str, str]:
+def get_contents() -> tuple[str, str]:
     output = []
     for line in lines:
         length = int(len(line) / 2)

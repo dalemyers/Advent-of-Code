@@ -1,6 +1,3 @@
-import itertools
-from typing import List, Tuple
-
 import intcode
 
 with open("year_2019/input_07.txt", encoding="utf-8") as input_file:
@@ -9,7 +6,7 @@ with open("year_2019/input_07.txt", encoding="utf-8") as input_file:
 input_values = list(map(int, contents.split(",")))
 
 
-def run_amplifier(inputs: List[int], loop_back: bool = False) -> int:
+def run_amplifier(inputs: list[int], loop_back: bool = False) -> int:
 
     ampA = intcode.Computer(name="a", program=input_values)
     ampB = intcode.Computer(name="b", program=input_values)
@@ -47,9 +44,7 @@ def run_amplifier(inputs: List[int], loop_back: bool = False) -> int:
             if amplifier.is_halted:
                 break
 
-            op_code, _ = intcode.Computer.opcode_parameters(
-                amplifier.peek_next(intcode.ParameterMode.IMMEDIATE)
-            )
+            op_code, _ = intcode.Computer.opcode_parameters(amplifier.peek_next(intcode.ParameterMode.IMMEDIATE))
 
             if op_code == intcode.Opcode.INPUT and len(data_map[amplifier.name]) == 0:
                 break
@@ -85,9 +80,9 @@ def run_amplifier(inputs: List[int], loop_back: bool = False) -> int:
     return data_map["a"][0]
 
 
-def run_options(options, loop_back) -> Tuple[int, List[int]]:
+def run_options(options, loop_back) -> tuple[int, list[int]]:
     max_output = 0
-    max_index = 0
+    max_index = 0list[
     for sequence in itertools.permutations(options):
         output = run_amplifier(list(sequence), loop_back)
         if output > max_output:

@@ -1,10 +1,10 @@
 import time
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any
 
 from PIL import Image
 
 
-def chunk(input_list: List[Any], chunk_size: int) -> List[List[Any]]:
+def chunk(input_list: list[Any], chunk_size: int) -> list[list[Any]]:
     """Split a list into chunks of the specified size."""
     chunks = []
     for i in range(0, len(input_list), chunk_size):
@@ -16,11 +16,11 @@ def position_key(x: int, y: int) -> str:
     return f"{x}/{y}"
 
 
-def position_from_key(key: str) -> Tuple[int, int]:
+def position_from_key(key: str) -> tuple[int, int]:
     return tuple(map(int, key.split("/")))
 
 
-def scale_grid(grid: List[List[Any]], scale: int) -> List[List[Any]]:
+def scale_grid(grid: list[list[Any]], scale: int) -> list[list[Any]]:
     output = []
     for row in grid:
         new_row = []
@@ -31,7 +31,7 @@ def scale_grid(grid: List[List[Any]], scale: int) -> List[List[Any]]:
     return output
 
 
-def render_bw_grid(grid: List[List[int]]) -> str:
+def render_bw_grid(grid: list[list[int]]) -> str:
 
     height = len(grid)
     width = len(grid[0])
@@ -46,9 +46,7 @@ def render_bw_grid(grid: List[List[int]]) -> str:
     img.show()
 
 
-def render_grid(
-    grid: List[List[Any]], color_map: Dict[Any, Tuple[int, int, int]]
-) -> str:
+def render_grid(grid: list[list[Any]], color_map: dict[Any, tuple[int, int, int]]) -> str:
 
     height = len(grid)
     width = len(grid[0])
@@ -63,9 +61,7 @@ def render_grid(
     img.show()
 
 
-def render_ascii(
-    grid: List[List[Any]], ascii_map: Optional[Dict[Any, str]] = None
-) -> str:
+def render_ascii(grid: list[list[Any]], ascii_map: dict[Any, str] | None = None) -> str:
 
     output = ""
 
@@ -81,10 +77,10 @@ def render_ascii(
 
 
 def dict_grid_to_real(
-    grid: Dict[str, Any],
+    grid: dict[str, Any],
     default: Any,
-    minimal_bounding: Optional[Tuple[Tuple[int, int], Tuple[int, int]]] = None,
-) -> List[List[Any]]:
+    minimal_bounding: tuple[tuple[int, int], tuple[int, int]] | None = None,
+) -> list[list[Any]]:
     if minimal_bounding is None:
         min_x = None
         max_x = None
@@ -131,8 +127,8 @@ def dict_grid_to_real(
 class Stopwatch(object):
 
     name: str
-    start: Optional[time.time]
-    emd: Optional[time.time]
+    start: time.time | None
+    emd: time.time | None
 
     def __init__(self, name: str) -> None:
         self.name = name

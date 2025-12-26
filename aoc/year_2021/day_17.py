@@ -2,12 +2,11 @@
 
 import math
 import re
-from typing import List, Optional
 from aoc.shared.maths import triangular
 from aoc.shared.input import read_file_lines
 
 
-def triangulars() -> List[int]:
+def triangulars() -> list[int]:
     values = []
     v = 0
     dv = 0
@@ -53,9 +52,7 @@ def run_probe(vx: int, vy: int, x1: int, x2: int, y1: int, y2: int):
         # They can go further away, but the delta between them must decrease each time (indicating it's slowing down to change direction)
         if len(distances) == 3:
             if distances[-1] > distances[-2] > distances[-3]:
-                if math.fabs(distances[-1] - distances[-2]) > math.fabs(
-                    distances[-2] - distances[-3]
-                ):
+                if math.fabs(distances[-1] - distances[-2]) > math.fabs(distances[-2] - distances[-3]):
                     return False
 
         if x1 <= probe_x <= x2 and y1 <= probe_y <= y2:

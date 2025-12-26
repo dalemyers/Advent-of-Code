@@ -1,10 +1,9 @@
 """Day 13"""
 
-from typing import List, Optional, Tuple
 from aoc.shared.input import read_file_lines
 
 
-def get_input() -> Tuple[List[Tuple[int, int]], List[Tuple[str, int]]]:
+def get_input() -> tuple[list[tuple[int, int]], list[tuple[str, int]]]:
     raw_lines = read_file_lines("year_2021/input_13.txt")
     dots = []
     folds = []
@@ -22,7 +21,7 @@ def get_input() -> Tuple[List[Tuple[int, int]], List[Tuple[str, int]]]:
     return dots, folds
 
 
-def perform_folds(max_folds: Optional[int]) -> int:
+def perform_folds(max_folds: int | None) -> int:
 
     dots, folds = get_input()
     width = max(dot[0] for dot in dots)
@@ -81,7 +80,7 @@ def part1() -> int:
     return dot_counts[0]
 
 
-def part2() -> List[List[str]]:
+def part2() -> list[list[str]]:
     """Part 2."""
 
     _, grid = perform_folds(None)

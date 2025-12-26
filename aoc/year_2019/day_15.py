@@ -1,5 +1,4 @@
 import enum
-from typing import Dict, List, Optional
 
 import astar
 
@@ -31,12 +30,12 @@ class Tile(enum.Enum):
 
 class RepairDroid:
 
-    grid: Dict[str, Tile]
-    last_move: Optional[Movement]
+    grid: dict[str, Tile]
+    last_move: Movement | None
     x: int
     y: int
     computer: intcode.Computer
-    next_direction: Optional[Movement]
+    next_direction: Movement | None
 
     direction_map = {
         "N": Movement.NORTH,
@@ -45,7 +44,7 @@ class RepairDroid:
         "W": Movement.WEST,
     }
 
-    def __init__(self, input_values: List[int]) -> None:
+    def __init__(self, input_values: list[int]) -> None:
         self.step_count = 0
         self.grid = {}
         self.last_move = None
@@ -107,10 +106,7 @@ class RepairDroid:
 
             return
 
-        if (
-            self.grid.get(utility.position_key(self.x, self.y), Tile.UNEXPLORED)
-            != Tile.OXYGEN
-        ):
+        if self.grid.get(utility.position_key(self.x, self.y), Tile.UNEXPLORED) != Tile.OXYGEN:
             self.grid[utility.position_key(self.x, self.y)] = Tile.TRAVERSABLE
 
         if status == DroidStatus.MOVED_STEP_AT_OXYGEN:
@@ -132,18 +128,13 @@ class RepairDroid:
         elif self.last_move == Movement.WEST:
             self.x -= 1
 
-        if (
-            self.grid.get(utility.position_key(self.x, self.y), Tile.UNEXPLORED)
-            != Tile.OXYGEN
-        ):
+        if self.grid.get(utility.position_key(self.x, self.y), Tile.UNEXPLORED) != Tile.OXYGEN:
             self.grid[utility.position_key(self.x, self.y)] = Tile.DROID
 
     def render(self, force: bool = False):
         if not force and self.step_count % 1000 != 0:
             return
-        grid_list = utility.dict_grid_to_real(
-            self.grid, Tile.UNEXPLORED, ((-10, 10), (-10, 10))
-        )
+        grid_list = utility.dict_grid_to_real(self.grid, Tile.UNEXPLORED, ((-10, 10), (-10, 10)))
         print(utility.render_ascii(grid_list, {value: value.value for value in Tile}))
         if not force:
             print(self.step_count)
@@ -237,9 +228,10 @@ def part2(input_values) -> None:
         for cell in next_iteration:
             neighbors = get_open_neighbors(cell, droid)
             for neighbor in neighbors:
-                if droid.grid.get(
-                    utility.position_key(neighbor[0], neighbor[1]), Tile.UNEXPLORED
-                ) in [Tile.TRAVERSABLE, Tile.DROID]:
+                if droid.grid.get(utility.position_key(neighbor[0], neighbor[1]), Tile.UNEXPLORED) in [
+                    Tile.TRAVERSABLE,
+                    Tile.DROID,
+                ]:
                     buffer.append(neighbor)
         for cell in next_iteration:
             droid.grid[utility.position_key(cell[0], cell[1])] = Tile.OXYGEN

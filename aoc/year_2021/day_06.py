@@ -1,12 +1,10 @@
 """Day 6"""
 
 from collections import defaultdict
-import re
-from typing import Dict, List, Tuple
 from aoc.shared import read_int_comma_separated_from_file
 
 
-def count_fish(fish: List[int], days: int) -> int:
+def count_fish(fish: list[int], days: int) -> int:
     counts = defaultdict(int)
 
     for f in fish:

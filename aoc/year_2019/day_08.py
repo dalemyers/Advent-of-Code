@@ -1,6 +1,4 @@
 import enum
-from typing import List
-
 
 WIDTH = 25
 HEIGHT = 6
@@ -12,7 +10,7 @@ class Color(enum.Enum):
     TRANSPARENT = 2
 
 
-def count_colors(layer: List[List[Color]], color: Color) -> int:
+def count_colors(layer: list[list[Color]], color: Color) -> int:
     count = 0
     for row in layer:
         for pixel in row:
@@ -51,9 +49,7 @@ def part1():
             min_count = count
             min_layer = layer
 
-    return count_colors(min_layer, Color.WHITE) * count_colors(
-        min_layer, Color.TRANSPARENT
-    )
+    return count_colors(min_layer, Color.WHITE) * count_colors(min_layer, Color.TRANSPARENT)
 
 
 def flatten_layers(layers):

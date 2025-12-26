@@ -1,7 +1,6 @@
 """Day 11"""
 
 import enum
-from typing import List
 from aoc.shared import read_chunked
 
 DEBUG = False
@@ -20,7 +19,7 @@ class Operation(enum.Enum):
 
 class Monkey:
 
-    items: List[int]
+    items: list[int]
     operation: Operation
     operand: str
     divisible_by: int
@@ -30,7 +29,7 @@ class Monkey:
 
     def __init__(
         self,
-        starting_items: List[int],
+        starting_items: list[int],
         operation: Operation,
         operand: str,
         divisible_by: int,
@@ -55,9 +54,7 @@ class Monkey:
 
         lines = [l[2:] for l in lines]
 
-        starting_items = list(
-            map(int, lines.pop(0).replace("Starting items: ", "").split(", "))
-        )
+        starting_items = list(map(int, lines.pop(0).replace("Starting items: ", "").split(", ")))
         raw_operation = lines.pop(0).replace("Operation: new = old ", "")
         operation = Operation(raw_operation[0])
         raw_operation = raw_operation[2:]
@@ -67,12 +64,10 @@ class Monkey:
         true_monkey = int(lines.pop(0).replace("  If true: throw to monkey ", ""))
         false_monkey = int(lines.pop(0).replace("  If false: throw to monkey ", ""))
 
-        return Monkey(
-            starting_items, operation, operand, divisible_by, true_monkey, false_monkey
-        )
+        return Monkey(starting_items, operation, operand, divisible_by, true_monkey, false_monkey)
 
 
-def load_monkeys() -> List[Monkey]:
+def load_monkeys() -> list[Monkey]:
     monkeys = []
     for raw_monkey in chunks:
         monkeys.append(Monkey.from_string(raw_monkey))
@@ -114,31 +109,19 @@ def perform_monkey_business(rounds: int, reduce_worry: bool) -> int:
                 else:
                     worry_level *= value
 
-                log(
-                    f"    Worry level {monkey.operation.text()} {value} to {worry_level}"
-                )
+                log(f"    Worry level {monkey.operation.text()} {value} to {worry_level}")
 
                 if reduce_worry:
                     worry_level = int(worry_level / 3.0)
-                    log(
-                        f"    Monkey gets bored with item. Worry level is divided by 3 to {worry_level}."
-                    )
+                    log(f"    Monkey gets bored with item. Worry level is divided by 3 to {worry_level}.")
 
                 if worry_level % monkey.divisible_by == 0:
-                    log(
-                        f"    Current worry level is divisible by {monkey.divisible_by}."
-                    )
-                    log(
-                        f"    Item with worry level {worry_level} is thrown to monkey {monkey.true_monkey}."
-                    )
+                    log(f"    Current worry level is divisible by {monkey.divisible_by}.")
+                    log(f"    Item with worry level {worry_level} is thrown to monkey {monkey.true_monkey}.")
                     monkeys[monkey.true_monkey].items.append(worry_level)
                 else:
-                    log(
-                        f"    Current worry level is not divisible by {monkey.divisible_by}."
-                    )
-                    log(
-                        f"    Item with worry level {worry_level} is thrown to monkey {monkey.false_monkey}."
-                    )
+                    log(f"    Current worry level is not divisible by {monkey.divisible_by}.")
+                    log(f"    Item with worry level {worry_level} is thrown to monkey {monkey.false_monkey}.")
                     monkeys[monkey.false_monkey].items.append(worry_level)
 
             monkey.items = []

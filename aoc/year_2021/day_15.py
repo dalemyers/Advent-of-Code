@@ -1,13 +1,10 @@
 """Day 15"""
 
-import math
-from typing import List
-
 from aoc.shared.grids import get_surrounding_points
 from aoc.shared.input import read_int_grid_file
 
 
-def get_path_cost(grid: List[List[int]]) -> int:
+def get_path_cost(grid: list[list[int]]) -> int:
 
     open_list = set([(0, 0)])
     start_distances = {(0, 0): 0}

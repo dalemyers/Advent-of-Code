@@ -1,9 +1,9 @@
-from typing import Iterable, List, TypeVar
+from typing import Iterable, TypeVar
 
 T = TypeVar("T")
 
 
-def group_into(size: int, it: Iterable[T]) -> List[List[T]]:
+def group_into(size: int, it: Iterable[T]) -> list[list[T]]:
     output = []
     chunk = []
     for item in it:

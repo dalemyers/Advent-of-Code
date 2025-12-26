@@ -1,11 +1,10 @@
 import math
-from typing import List
 
 with open("year_2019/input_10.txt", encoding="utf-8") as input_file:
     contents = input_file.read()
 
 
-def load_grid(grid_contents) -> List[List[int]]:
+def load_grid(grid_contents) -> list[list[int]]:
     grid = []
 
     for line in grid_contents.split("\n"):

@@ -1,14 +1,12 @@
 """Day 8"""
 
-from typing import Tuple
-
 from aoc.shared import read_int_grid_file
 
 
 lines = read_int_grid_file("year_2022/input_08.txt")
 
 
-def view_trees() -> Tuple[int, int]:
+def view_trees() -> tuple[int, int]:
     count = 0
     max_scenic_score = 0
 

@@ -1,7 +1,6 @@
 """Day 2"""
 
 import enum
-from typing import List, Tuple
 from aoc.shared import read_file_lines
 
 lines = read_file_lines("year_2022/input_02.txt")
@@ -46,7 +45,7 @@ class Condition(enum.Enum):
     DRAW = "Y"
 
 
-def get_plays1() -> Tuple[Move, Move]:
+def get_plays1() -> tuple[Move, Move]:
     output = []
     for line in lines:
         opp, you = line.split(" ")
@@ -61,7 +60,7 @@ def get_plays1() -> Tuple[Move, Move]:
     return output
 
 
-def get_plays2() -> Tuple[Move, Condition]:
+def get_plays2() -> tuple[Move, Condition]:
     output = []
     for line in lines:
         opp, you = line.split(" ")

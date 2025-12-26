@@ -1,6 +1,3 @@
-import itertools
-from typing import List, Tuple
-
 import intcode
 
 with open("year_2019/input_09.txt", encoding="utf-8") as input_file:

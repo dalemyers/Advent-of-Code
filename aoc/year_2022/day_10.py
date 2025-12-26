@@ -1,6 +1,5 @@
 """Day 10"""
 
-from typing import List
 from aoc.shared import read_file_lines
 
 
@@ -35,8 +34,8 @@ class CPU:
 
     x: int
     clock: int
-    instruction_queue: List[Instruction]
-    values: List[int]
+    instruction_queue: list[Instruction]
+    values: list[int]
 
     def __init__(self) -> None:
         self.x = 1
@@ -51,7 +50,7 @@ class CPU:
             self.x += instruction.value
         self.clock += 1
 
-    def run(self, instructions: List[Instruction]) -> None:
+    def run(self, instructions: list[Instruction]) -> None:
         for instruction in instructions:
             if instruction.duration == 1:
                 self.instruction_queue.append(instruction)
@@ -63,7 +62,7 @@ class CPU:
             self.cycle()
 
 
-def load_instructions() -> List[Instruction]:
+def load_instructions() -> list[Instruction]:
     instructions = []
     for line in lines:
         if " " in line:

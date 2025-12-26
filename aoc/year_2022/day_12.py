@@ -1,7 +1,6 @@
 """Day 12"""
 
 from collections import deque
-from typing import Dict, List, Optional, Tuple
 from aoc.shared import read_file_lines
 
 raw_grid = read_file_lines("year_2022/input_12.txt")
@@ -25,9 +24,7 @@ def load_grid():
     return start, end, len(raw_grid[0]), len(raw_grid), grid
 
 
-def get_surrounding(
-    x: int, y: int, width: int, height: int, grid: Dict[Tuple[int, int], int]
-) -> List[Tuple[int, int]]:
+def get_surrounding(x: int, y: int, width: int, height: int, grid: dict[tuple[int, int], int]) -> list[tuple[int, int]]:
 
     output = []
 
@@ -46,14 +43,13 @@ def get_surrounding(
     output = [
         (nx, ny)
         for (nx, ny) in output
-        if (grid[(x, y)] - grid[(nx, ny)] in (0, 1))
-        or (grid[(x, y)] - grid[(nx, ny)] <= -1)
+        if (grid[(x, y)] - grid[(nx, ny)] in (0, 1)) or (grid[(x, y)] - grid[(nx, ny)] <= -1)
     ]
 
     return output
 
 
-def find_route(target: Optional[int] = None) -> int:
+def find_route(target: int | None = None) -> int:
     start, end, grid_width, grid_height, grid = load_grid()
     visited = set()
     visited.add(end)

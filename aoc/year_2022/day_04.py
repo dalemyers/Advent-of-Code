@@ -1,6 +1,5 @@
 """Day 4"""
 
-from typing import Tuple
 from aoc.shared import read_file_lines
 
 lines = read_file_lines("year_2022/input_04.txt")
@@ -15,9 +14,7 @@ class Range:
         return other.start >= self.start and other.end <= self.end
 
     def overlaps(self, other: "Range") -> bool:
-        return (other.start <= self.start <= other.end) or (
-            self.start <= other.start <= self.end
-        )
+        return (other.start <= self.start <= other.end) or (self.start <= other.start <= self.end)
 
     @staticmethod
     def from_string(value: str) -> "Range":
@@ -25,7 +22,7 @@ class Range:
         return Range(int(start_str), int(end_str))
 
 
-def get_contents() -> Tuple[Range, Range]:
+def get_contents() -> tuple[Range, Range]:
     output = []
     for line in lines:
         r1, r2 = line.split(",")

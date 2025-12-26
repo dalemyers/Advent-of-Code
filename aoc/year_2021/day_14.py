@@ -1,11 +1,10 @@
 """Day 14"""
 
 from collections import defaultdict
-from typing import Dict, List, Tuple
 from aoc.shared.input import read_file_lines
 
 
-def get_info(raw_lines: List[str]) -> Tuple[str, Dict[str, str]]:
+def get_info(raw_lines: list[str]) -> tuple[str, dict[str, str]]:
     template = raw_lines[0]
     insertions = {}
     for line in raw_lines[2:]:
@@ -15,7 +14,7 @@ def get_info(raw_lines: List[str]) -> Tuple[str, Dict[str, str]]:
     return template, insertions
 
 
-def get_delta(template: str, insertions: Dict[str, str], steps: int) -> int:
+def get_delta(template: str, insertions: dict[str, str], steps: int) -> int:
     insertion_counts = defaultdict(int)
     counts = defaultdict(int)
 
