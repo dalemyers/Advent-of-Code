@@ -50,3 +50,10 @@ def test_day_08():
 
     assert day_08.part1() == 103488
     assert day_08.part2() == 8759985540
+
+
+def test_day_09():
+    """Test day 09."""
+
+    assert day_09.part1() == 0
+    assert day_09.part2() == 0
