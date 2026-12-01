@@ -4,8 +4,8 @@ T = TypeVar("T")
 
 
 def group_into(size: int, it: Iterable[T]) -> list[list[T]]:
-    output = []
-    chunk = []
+    output: list[list[T]] = []
+    chunk: list[T] = []
     for item in it:
         chunk.append(item)
         if len(chunk) == size:

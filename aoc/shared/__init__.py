@@ -8,7 +8,7 @@ from .points import *
 from .strings import *
 
 
-def is_int(value) -> bool:
+def is_int(value: Any) -> bool:
     try:
         int(value)
         return True
@@ -17,7 +17,7 @@ def is_int(value) -> bool:
 
 
 def get_positions(input_list: list[Any], value: Any) -> list[int]:
-    positions = []
+    positions: list[int] = []
     for index, input_value in enumerate(input_list):
         if input_value == value:
             positions.append(index)
@@ -25,7 +25,7 @@ def get_positions(input_list: list[Any], value: Any) -> list[int]:
 
 
 def find_locations(input_list: list[Any], value: list[Any]) -> list[int]:
-    locations = []
+    locations: list[int] = []
     for start_index in range(0, len(input_list) - len(value) + 1):
         input_range = input_list[start_index : start_index + len(value)]
         if value == input_range:
@@ -33,7 +33,7 @@ def find_locations(input_list: list[Any], value: list[Any]) -> list[int]:
     return locations
 
 
-def product(iterable: Iterable) -> Any:
+def product(iterable: Iterable[int | float]) -> int | float:
     value = 1
     for i in iterable:
         value = value * i

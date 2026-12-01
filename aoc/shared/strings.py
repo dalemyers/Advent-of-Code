@@ -1,5 +1,5 @@
 def findall(haystack: str, needle: str) -> list[int]:
-    indices = []
+    indices: list[int] = []
     index = 0
     while True:
         substring = haystack[index:]

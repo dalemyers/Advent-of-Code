@@ -28,4 +28,5 @@
         "--line-length",
         "120"
     ],
+    "python-envs.defaultEnvManager": "ms-python.python:venv",
 }
